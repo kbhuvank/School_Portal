@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Smart School Directory — Mobile-First Stylesheet
+   ========================================================================== */
+
+:root {
+    --navy-dark: #0c233a;
+    --navy-main: #13395e;
+    --teal-accent: #0f766e;
+    --gold-accent: #f59e0b;
+    --surface-bg: #f4f7fb;
+    --card-border: rgba(15, 41, 66, 0.08);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--surface-bg);
+    color: #1e293b;
+}
+
+.text-navy {
+    color: var(--navy-dark);
+}
+
+.text-white-75 {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.bg-primary-soft {
+    background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 100%);
+}
+
+/* Navbar */
+.site-navbar {
+    background-color: var(--navy-dark);
+    box-shadow: 0 2px 12px rgba(12, 35, 58, 0.18);
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    color: var(--gold-accent);
+    flex-shrink: 0;
+}
+
+.brand-text {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.btn-admin-nav {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-nav:hover {
+    background-color: #ffffff;
+    color: var(--navy-dark);
+}
+
+/* Hero & Page Headers */
+.hero-section,
+.page-header {
+    background: linear-gradient(135deg, #0c233a 0%, #15456d 60%, #0f766e 100%);
+}
+
+.hero-badge {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 500;
+}
+
+.hero-stats {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dual QR Cards */
+.qr-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--card-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(12, 35, 58, 0.1) !important;
+}
+
+.qr-frame {
+    border: 2px dashed rgba(15, 41, 66, 0.16);
+    display: inline-block;
+    max-width: 240px;
+}
+
+.qr-img {
+    width: 210px;
+    height: 210px;
+    object-fit: contain;
+}
+
+.qr-url-pill {
+    background-color: #f1f5f9;
+    font-size: 0.78rem;
+}
+
+/* School Details Page */
+.school-emblem {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--navy-dark);
+    color: var(--gold-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+}
+
+.info-tile {
+    background-color: #f8fafc;
+    border: 1px solid rgba(15, 41, 66, 0.06);
+}
+
+.info-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy-dark);
+}
+
+.stat-pill {
+    background-color: #f1f5f9;
+    border: 1px solid rgba(15, 41, 66, 0.06);
+}
+
+/* Interactive Menu Cards */
+.menu-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--card-border);
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+.menu-card:hover,
+.menu-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(12, 35, 58, 0.12) !important;
+    outline: none;
+}
+
+.menu-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+}
+
+.menu-arrow {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: transform 0.18s ease;
+}
+
+.menu-card:hover .menu-arrow {
+    transform: translateX(3px);
+    opacity: 1;
+}
+
+/* Result Cards inside Modals */
+.result-card {
+    background-color: #f8fafc;
+    border: 1px solid rgba(15, 41, 66, 0.08);
+    border-radius: 1rem;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(15, 41, 66, 0.06);
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-key {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.result-val {
+    font-size: 0.92rem;
+    color: var(--navy-dark);
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+/* Admin Login & Upload Dropzone */
+.letter-spacing-pin {
+    letter-spacing: 0.45em;
+}
+
+.upload-dropzone {
+    background-color: #f8fbff;
+    border: 2px dashed #93c5fd;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.upload-dropzone.dragover {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--navy-dark);
+}
+
+/* ==========================================================================
+   Print Stylesheet — Produces a clean A4 Dual QR Poster
+   ========================================================================== */
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+
+    .no-print,
+    .hero-section {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .printable-poster {
+        margin-top: 1cm !important;
+    }
+
+    .qr-card {
+        box-shadow: none !important;
+        border: 2px solid #0c233a !important;
+        break-inside: avoid;
+    }
+
+    .qr-frame {
+        border: 1px solid #cbd5e1 !important;
+    }
+
+    .qr-img {
+        width: 240px;
+        height: 240px;
+    }
+}

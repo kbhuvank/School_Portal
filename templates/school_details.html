@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}School Details{% endblock %}
+
+{% block content %}
+<section class="page-header text-white py-4">
+    <div class="container">
+        <a href="{{ url_for('home') }}" class="btn btn-sm btn-outline-light rounded-pill mb-3">
+            <i class="bi bi-arrow-left me-1"></i>Back to QR Codes
+        </a>
+        <h1 class="h2 fw-bold mb-1">School Profile &amp; Contact Details</h1>
+        <p class="text-white-75 mb-0 small">Official school information synced from the school master sheet</p>
+    </div>
+</section>
+
+<section class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <!-- Card Banner -->
+                <div class="p-4 bg-primary-soft border-bottom">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="school-emblem flex-shrink-0">
+                            <i class="bi bi-building-fill"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary rounded-pill mb-1">QR Code 1 &bull; School Details</span>
+                            <h2 class="h4 fw-bold text-navy mb-0">
+                                {{ info.school_name or 'APSWREIS JR. College Jangareddygudem' }}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School Information Rows -->
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <div class="info-tile p-3 rounded-3 h-100">
+                                <div class="info-label"><i class="bi bi-geo-alt-fill text-danger me-1"></i>District / Address</div>
+                                <div class="info-value">{{ info.district or 'Eluru District, Jangareddygudem' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="info-tile p-3 rounded-3 h-100">
+                                <div class="info-label"><i class="bi bi-upc-scan text-primary me-1"></i>School Code (UDISE)</div>
+                                <div class="info-value font-monospace">{{ info.udise_code or 'Not provided' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="info-tile p-3 rounded-3 h-100">
+                                <div class="info-label"><i class="bi bi-person-badge-fill text-success me-1"></i>Principal / Headmaster</div>
+                                <div class="info-value">{{ info.principal_name or 'G.V. Lalitha Kumari' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="info-tile p-3 rounded-3 h-100">
+                                <div class="info-label"><i class="bi bi-telephone-fill text-info me-1"></i>Phone Number</div>
+                                <div class="info-value">
+                                    {% if info.principal_phone %}
+                                        <a href="tel:{{ info.principal_phone }}" class="text-decoration-none fw-semibold">
+                                            {{ info.principal_phone }}
+                                        </a>
+                                    {% else %}
+                                        Not provided
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-tile p-3 rounded-3">
+                                <div class="info-label"><i class="bi bi-envelope-fill text-warning me-1"></i>Email ID</div>
+                                <div class="info-value text-break">
+                                    {% if info.email %}
+                                        <a href="mailto:{{ info.email }}" class="text-decoration-none fw-semibold">
+                                            {{ info.email }}
+                                        </a>
+                                    {% else %}
+                                        Not provided
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Snapshot Stats -->
+                    <div class="row g-2 mt-3 text-center">
+                        <div class="col-4">
+                            <div class="stat-pill p-3 rounded-3">
+                                <div class="h4 fw-bold text-primary mb-0">{{ student_count }}</div>
+                                <div class="small text-muted">Students</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-pill p-3 rounded-3">
+                                <div class="h4 fw-bold text-success mb-0">{{ teacher_count }}</div>
+                                <div class="small text-muted">Teachers</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-pill p-3 rounded-3">
+                                <div class="h4 fw-bold text-navy mb-0">{{ class_count }}</div>
+                                <div class="small text-muted">Classes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid d-sm-flex gap-2 mt-4">
+                        <a href="{{ url_for('menu') }}" class="btn btn-success btn-lg flex-fill fw-semibold">
+                            <i class="bi bi-grid-fill me-2"></i>Open Interactive Menu
+                        </a>
+                        {% if info.principal_phone %}
+                        <a href="tel:{{ info.principal_phone }}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-telephone-outbound me-1"></i>Call School
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    {% if info.updated_at %}
+                    <p class="text-center text-muted small mt-3 mb-0">
+                        <i class="bi bi-clock-history me-1"></i>Last synced: {{ info.updated_at }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

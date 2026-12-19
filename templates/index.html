@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Dual QR Codes{% endblock %}
+
+{% block content %}
+<!-- Hero Header -->
+<section class="hero-section text-white py-5">
+    <div class="container text-center">
+        <span class="badge hero-badge rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-qr-code-scan me-1"></i> Scan with any phone camera
+        </span>
+        <h1 class="display-6 fw-bold mb-2">{{ site_school.school_name or 'APSWREIS JR. College Jangareddygudem' }}</h1>
+        <p class="lead text-white-75 mb-4 mx-auto" style="max-width: 640px;">
+            {{ site_school.district or 'Eluru District, Jangareddygudem' }} &mdash; instant access to school profile, student counts, teacher directory, and roll-number lookup.
+        </p>
+
+        <!-- Quick Live Counts -->
+        <div class="d-inline-flex flex-wrap justify-content-center gap-3 hero-stats px-4 py-2 rounded-4 no-print">
+            <div><strong class="fs-5">{{ student_count }}</strong> <span class="small text-white-75">Students</span></div>
+            <div class="vr opacity-25"></div>
+            <div><strong class="fs-5">{{ class_count }}</strong> <span class="small text-white-75">Classes</span></div>
+            <div class="vr opacity-25"></div>
+            <div><strong class="fs-5">{{ teacher_count }}</strong> <span class="small text-white-75">Teachers</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Dual Printable QR Code Poster Grid -->
+<section class="container my-5 printable-poster">
+    <div class="text-center mb-4 d-none print-only">
+        <h2 class="fw-bold mb-1">{{ site_school.school_name or 'APSWREIS JR. College Jangareddygudem' }}</h2>
+        <p class="text-muted mb-0">{{ site_school.district or 'Eluru District, Jangareddygudem' }} &bull; Smart School Directory</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- QR Code 1: School Details -->
+        <div class="col-12 col-md-6 col-lg-5">
+            <div class="card qr-card h-100 border-0 shadow-sm text-center">
+                <div class="card-body p-4 d-flex flex-column align-items-center">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold mb-2">
+                        QR Code 1
+                    </span>
+                    <h2 class="h4 fw-bold mb-1">School Details</h2>
+                    <p class="text-muted small mb-3">
+                        Scan to view school name, UDISE code, district address, and Principal contact details.
+                    </p>
+
+                    <div class="qr-frame p-3 rounded-4 bg-white mb-3">
+                        <img src="{{ url_for('qr_image', qr_type='school-details') }}"
+                             alt="QR Code 1 - School Details"
+                             class="img-fluid qr-img">
+                    </div>
+
+                    <div class="small text-muted mb-3 text-break qr-url-pill px-3 py-1 rounded-pill">
+                        <i class="bi bi-link-45deg me-1"></i>{{ school_details_url }}
+                    </div>
+
+                    <div class="d-grid gap-2 w-100 mt-auto no-print">
+                        <a href="{{ url_for('school_details') }}" class="btn btn-primary fw-semibold">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Open School Details
+                        </a>
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('qr_image', qr_type='school-details', download=1) }}"
+                               class="btn btn-outline-primary flex-fill">
+                                <i class="bi bi-download me-1"></i>Download PNG
+                            </a>
+                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.print()">
+                                <i class="bi bi-printer me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code 2: Interactive Menu -->
+        <div class="col-12 col-md-6 col-lg-5">
+            <div class="card qr-card h-100 border-0 shadow-sm text-center">
+                <div class="card-body p-4 d-flex flex-column align-items-center">
+                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-semibold mb-2">
+                        QR Code 2
+                    </span>
+                    <h2 class="h4 fw-bold mb-1">Interactive Menu</h2>
+                    <p class="text-muted small mb-3">
+                        Scan to check student &amp; teacher counts, search by Roll No., or view Principal details.
+                    </p>
+
+                    <div class="qr-frame p-3 rounded-4 bg-white mb-3">
+                        <img src="{{ url_for('qr_image', qr_type='menu') }}"
+                             alt="QR Code 2 - Interactive Menu"
+                             class="img-fluid qr-img">
+                    </div>
+
+                    <div class="small text-muted mb-3 text-break qr-url-pill px-3 py-1 rounded-pill">
+                        <i class="bi bi-link-45deg me-1"></i>{{ menu_url }}
+                    </div>
+
+                    <div class="d-grid gap-2 w-100 mt-auto no-print">
+                        <a href="{{ url_for('menu') }}" class="btn btn-success fw-semibold">
+                            <i class="bi bi-grid-fill me-1"></i>Open Interactive Menu
+                        </a>
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('qr_image', qr_type='menu', download=1) }}"
+                               class="btn btn-outline-success flex-fill">
+                                <i class="bi bi-download me-1"></i>Download PNG
+                            </a>
+                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.print()">
+                                <i class="bi bi-printer me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Both Button -->
+    <div class="text-center mt-4 no-print">
+        <button type="button" class="btn btn-dark px-4 py-2 rounded-pill shadow-sm" onclick="window.print()">
+            <i class="bi bi-printer-fill me-2"></i>Print Both QR Codes Poster
+        </button>
+        <p class="small text-muted mt-2 mb-0">
+            QR codes automatically point to the live website address: <code>{{ base_url }}</code>
+        </p>
+    </div>
+</section>
+{% endblock %}

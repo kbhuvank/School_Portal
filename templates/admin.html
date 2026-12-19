@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% block title %}Admin Upload & Sync{% endblock %}
+
+{% block content %}
+<section class="page-header text-white py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="h2 fw-bold mb-1"><i class="bi bi-shield-check me-2"></i>Admin Upload &amp; Excel Sync</h1>
+            <p class="text-white-75 mb-0 small">
+                Last synced: <strong>{{ info.updated_at or 'Not synced yet' }}</strong>
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <form method="POST" action="{{ url_for('admin_sync') }}">
+                <button type="submit" class="btn btn-success fw-semibold">
+                    <i class="bi bi-arrow-repeat me-1"></i>Re-sync Database
+                </button>
+            </form>
+            <form method="POST" action="{{ url_for('admin_logout') }}">
+                <button type="submit" class="btn btn-outline-light">
+                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="container my-4">
+    <!-- Summary KPI Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center h-100">
+                <div class="text-muted small fw-semibold">Total Students</div>
+                <div class="display-6 fw-bold text-primary">{{ total_students }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center h-100">
+                <div class="text-muted small fw-semibold">Total Teachers</div>
+                <div class="display-6 fw-bold text-success">{{ total_teachers }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center h-100">
+                <div class="text-muted small fw-semibold">Loaded Classes</div>
+                <div class="display-6 fw-bold text-navy">{{ classes|length }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center h-100">
+                <div class="text-muted small fw-semibold">Excel Files</div>
+                <div class="display-6 fw-bold text-warning-emphasis">{{ uploaded_files|length }}</div>
+            </div>
+        </div>
+    </div>
+
+    {% if last_report %}
+    <div class="card border-0 shadow-sm rounded-4 mb-4 border-start border-4 border-success">
+        <div class="card-body">
+            <h2 class="h6 fw-bold mb-2 text-success"><i class="bi bi-check-circle-fill me-1"></i>Latest Sync Report ({{ last_report.updated_at }})</h2>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>File Name</th>
+                            <th>Detected Type</th>
+                            <th class="text-end">Rows Imported</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rep in last_report.file_reports %}
+                        <tr>
+                            <td class="font-monospace small">{{ rep.filename }}</td>
+                            <td><span class="badge bg-light text-dark border">{{ rep.type }}</span></td>
+                            <td class="text-end fw-semibold">{{ rep.records }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <!-- Left Column: Upload & Loaded Classes -->
+        <div class="col-12 col-lg-7">
+            <!-- Upload Excel Files Card -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-cloud-arrow-up-fill text-primary me-2"></i>Upload Excel (.xlsx) Files</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('admin_upload') }}" enctype="multipart/form-data" id="uploadForm">
+                        <div class="upload-dropzone rounded-4 p-4 text-center mb-3" id="dropzone">
+                            <i class="bi bi-file-earmark-spreadsheet-fill text-success fs-1 d-block mb-2"></i>
+                            <div class="fw-semibold mb-1">Choose one or multiple .xlsx files</div>
+                            <p class="small text-muted mb-3">
+                                Uploading a file with the same name replaces the previous version. New class files are added automatically.
+                            </p>
+                            <input class="form-control" type="file" id="excelFilesInput" name="excel_files"
+                                   accept=".xlsx,.xls" multiple required>
+                        </div>
+                        <div id="selectedFilesList" class="small text-muted mb-3"></div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold" id="uploadBtn">
+                                <i class="bi bi-upload me-1"></i>Upload &amp; Auto-Sync Database
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Currently Loaded Classes Table -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-table text-success me-2"></i>Loaded Classes &amp; Counts</h2>
+                    <span class="badge bg-primary rounded-pill">{{ total_students }} total</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if classes %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Class / Group</th>
+                                    <th class="text-center">Students</th>
+                                    <th class="pe-4">Source Excel File</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for c in classes %}
+                                <tr>
+                                    <td class="ps-4 fw-semibold">{{ c.class_name }}</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fs-6">{{ c.count }}</span></td>
+                                    <td class="pe-4 small text-muted font-monospace">{{ c.source_file }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="p-4 text-center text-muted">No classes synced yet. Upload Excel files above.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Uploaded Files Management -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-folder2-open text-warning-emphasis me-2"></i>Files in <code>uploads/</code></h2>
+                </div>
+                <div class="card-body p-0">
+                    {% if uploaded_files %}
+                    <ul class="list-group list-group-flush">
+                        {% for f in uploaded_files %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2 px-4 py-3">
+                            <div class="text-truncate">
+                                <i class="bi bi-file-earmark-excel-fill text-success me-2"></i>
+                                <span class="font-monospace small">{{ f.name }}</span>
+                                <span class="text-muted small ms-1">({{ f.size_kb }} KB)</span>
+                            </div>
+                            <form method="POST" action="{{ url_for('admin_delete_file') }}" class="delete-file-form flex-shrink-0">
+                                <input type="hidden" name="filename" value="{{ f.name }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <div class="p-4 text-center text-muted">No Excel files uploaded yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Editable School Profile & Privacy Settings -->
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-pencil-square text-navy me-2"></i>School Profile &amp; Display Settings</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('admin_update_school_info') }}">
+                        <div class="mb-3">
+                            <label for="school_name" class="form-label fw-semibold">School Name</label>
+                            <input type="text" class="form-control" id="school_name" name="school_name"
+                                   value="{{ info.school_name or '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="district" class="form-label fw-semibold">District / Address</label>
+                            <input type="text" class="form-control" id="district" name="district"
+                                   value="{{ info.district or '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="udise_code" class="form-label fw-semibold">School Code (UDISE)</label>
+                            <input type="text" class="form-control font-monospace" id="udise_code" name="udise_code"
+                                   value="{{ info.udise_code or '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="principal_name" class="form-label fw-semibold">Principal / Headmaster Name</label>
+                            <input type="text" class="form-control" id="principal_name" name="principal_name"
+                                   value="{{ info.principal_name or '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="principal_phone" class="form-label fw-semibold">Phone Number</label>
+                            <input type="text" class="form-control" id="principal_phone" name="principal_phone"
+                                   value="{{ info.principal_phone or '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email ID</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                   value="{{ info.email or '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="principal_qualification" class="form-label fw-semibold">Principal Qualification / Experience</label>
+                            <input type="text" class="form-control" id="principal_qualification" name="principal_qualification"
+                                   value="{{ info.principal_qualification or '' }}" placeholder="Optional (e.g., M.Sc., B.Ed. — 15 yrs)">
+                        </div>
+                        <div class="mb-4">
+                            <label for="aadhaar_display_mode" class="form-label fw-semibold">Student Aadhaar Display Mode</label>
+                            <select class="form-select" id="aadhaar_display_mode" name="aadhaar_display_mode">
+                                <option value="masked" {% if (info.aadhaar_display_mode or 'masked') == 'masked' %}selected{% endif %}>
+                                    Masked (XXXX XXXX 1234) — Recommended for public QR
+                                </option>
+                                <option value="full" {% if info.aadhaar_display_mode == 'full' %}selected{% endif %}>
+                                    Full Number (1234 5678 9012)
+                                </option>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark fw-semibold">
+                                <i class="bi bi-save me-1"></i>Save School Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block title %}Interactive Menu{% endblock %}
+
+{% block content %}
+<section class="page-header text-white py-4">
+    <div class="container">
+        <a href="{{ url_for('home') }}" class="btn btn-sm btn-outline-light rounded-pill mb-3">
+            <i class="bi bi-arrow-left me-1"></i>Back to QR Codes
+        </a>
+        <h1 class="h2 fw-bold mb-1">Interactive School Menu</h1>
+        <p class="text-white-75 mb-0 small">Tap any card below to view live information &mdash; no login required</p>
+    </div>
+</section>
+
+<section class="container my-4">
+    <div class="row g-3 g-md-4 justify-content-center">
+
+        <!-- 1. No. of Students -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <button type="button"
+                    class="menu-card card border-0 shadow-sm w-100 text-start p-4 h-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#studentsCountModal"
+                    id="btnOpenStudentsCount">
+                <div class="menu-icon bg-primary-subtle text-primary mb-3">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h2 class="h5 fw-bold text-navy mb-1">No. of Students</h2>
+                <p class="text-muted small mb-0">View total strength and class/group-wise student breakdown.</p>
+                <span class="menu-arrow text-primary"><i class="bi bi-chevron-right"></i></span>
+            </button>
+        </div>
+
+        <!-- 2. No. of Teachers -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <button type="button"
+                    class="menu-card card border-0 shadow-sm w-100 text-start p-4 h-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#teachersCountModal"
+                    id="btnOpenTeachersCount">
+                <div class="menu-icon bg-success-subtle text-success mb-3">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+                <h2 class="h5 fw-bold text-navy mb-1">No. of Teachers</h2>
+                <p class="text-muted small mb-0">See total faculty count, assigned classes, and subjects.</p>
+                <span class="menu-arrow text-success"><i class="bi bi-chevron-right"></i></span>
+            </button>
+        </div>
+
+        <!-- 3. Get Student Details -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <button type="button"
+                    class="menu-card card border-0 shadow-sm w-100 text-start p-4 h-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#studentLookupModal"
+                    id="btnOpenStudentLookup">
+                <div class="menu-icon bg-info-subtle text-info mb-3">
+                    <i class="bi bi-person-vcard-fill"></i>
+                </div>
+                <h2 class="h5 fw-bold text-navy mb-1">Get Student Details</h2>
+                <p class="text-muted small mb-0">Search a student by Class and Roll Number.</p>
+                <span class="menu-arrow text-info"><i class="bi bi-chevron-right"></i></span>
+            </button>
+        </div>
+
+        <!-- 4. Get Teacher Details -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <button type="button"
+                    class="menu-card card border-0 shadow-sm w-100 text-start p-4 h-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#teacherLookupModal"
+                    id="btnOpenTeacherLookup">
+                <div class="menu-icon bg-warning-subtle text-warning-emphasis mb-3">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h2 class="h5 fw-bold text-navy mb-1">Get Teacher Details</h2>
+                <p class="text-muted small mb-0">Look up a teacher by Aadhaar Number or Name.</p>
+                <span class="menu-arrow text-warning-emphasis"><i class="bi bi-chevron-right"></i></span>
+            </button>
+        </div>
+
+        <!-- 5. Get Principal Details -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <button type="button"
+                    class="menu-card card border-0 shadow-sm w-100 text-start p-4 h-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#principalModal"
+                    id="btnOpenPrincipal">
+                <div class="menu-icon bg-danger-subtle text-danger mb-3">
+                    <i class="bi bi-award-fill"></i>
+                </div>
+                <h2 class="h5 fw-bold text-navy mb-1">Get Principal Details</h2>
+                <p class="text-muted small mb-0">View complete Principal / Headmaster contact profile.</p>
+                <span class="menu-arrow text-danger"><i class="bi bi-chevron-right"></i></span>
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- MODAL 1: No. of Students                                               -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="studentsCountModal" tabindex="-1" aria-labelledby="studentsCountLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="studentsCountLabel">
+                    <i class="bi bi-people-fill me-2"></i>No. of Students
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="studentsCountBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="text-muted small mt-2 mb-0">Loading student strength...</p>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- MODAL 2: No. of Teachers                                               -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="teachersCountModal" tabindex="-1" aria-labelledby="teachersCountLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title fw-bold" id="teachersCountLabel">
+                    <i class="bi bi-person-workspace me-2"></i>No. of Teachers
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="teachersCountBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-success" role="status"></div>
+                    <p class="text-muted small mt-2 mb-0">Loading teachers list...</p>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- MODAL 3: Get Student Details                                           -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="studentLookupModal" tabindex="-1" aria-labelledby="studentLookupLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title fw-bold" id="studentLookupLabel">
+                    <i class="bi bi-person-vcard-fill me-2"></i>Get Student Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="studentSearchForm" novalidate>
+                    <div class="mb-3">
+                        <label for="studentClassSelect" class="form-label fw-semibold">Class / Group</label>
+                        <select class="form-select form-select-lg" id="studentClassSelect" required>
+                            <option value="">-- Select Class --</option>
+                            {% for cls in classes %}
+                                <option value="{{ cls }}">{{ cls }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="studentRollInput" class="form-label fw-semibold">Roll Number</label>
+                        <input type="number" class="form-control form-control-lg" id="studentRollInput"
+                               min="1" inputmode="numeric" placeholder="e.g., 1" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-info text-white btn-lg fw-semibold">
+                            <i class="bi bi-search me-1"></i>Search Student
+                        </button>
+                    </div>
+                </form>
+
+                <div id="studentSearchResult" class="mt-4"></div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- MODAL 4: Get Teacher Details                                           -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="teacherLookupModal" tabindex="-1" aria-labelledby="teacherLookupLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title fw-bold" id="teacherLookupLabel">
+                    <i class="bi bi-search me-2"></i>Get Teacher Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="teacherSearchForm" novalidate>
+                    <div class="mb-3">
+                        <label for="teacherAadhaarInput" class="form-label fw-semibold">Aadhaar Number</label>
+                        <input type="text" class="form-control form-control-lg" id="teacherAadhaarInput"
+                               inputmode="numeric" placeholder="Enter 12-digit Aadhaar number">
+                    </div>
+
+                    <div class="text-center text-muted small my-2">
+                        <span class="px-2">&mdash; OR (fallback search) &mdash;</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="teacherNameInput" class="form-label fw-semibold">Teacher Name <span class="text-muted fw-normal">(optional)</span></label>
+                        <input type="text" class="form-control form-control-lg" id="teacherNameInput"
+                               placeholder="e.g., Haseena or Sujatha">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning btn-lg fw-semibold">
+                            <i class="bi bi-search me-1"></i>Search Teacher
+                        </button>
+                    </div>
+                </form>
+
+                <div id="teacherSearchResult" class="mt-4"></div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- MODAL 5: Get Principal Details                                         -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="principalModal" tabindex="-1" aria-labelledby="principalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title fw-bold" id="principalLabel">
+                    <i class="bi bi-award-fill me-2"></i>Principal Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="principalModalBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-danger" role="status"></div>
+                    <p class="text-muted small mt-2 mb-0">Loading principal profile...</p>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+{% endblock %}
